@@ -1,0 +1,29 @@
+{
+  "_comment": "THE station's clearance policy: the bars every engine holds a motion to, in one file. Loaded once by planning_utils.policy (scene_check.policy() is that loader); the certificate, the VAMP free-space inflation, the pose-design stand-off, preflight, the console's /api/health, the proofs and the tests all read it. Nothing types a bar. Run a different file with --clearance-policy PATH (the console) or FR3_CLEARANCE_POLICY (everything else); the console then refuses any pose or sequence file that declares bars this policy does not allow. There is ONE file since 2026-09-15: the clearance_policy_1012.json / _1015.json candidates were deleted and their numbers are the default.",
+  "world_m": 0.01,
+  "arm_to_arm_m": 0.01,
+  "self_m": 0.01,
+  "standoff_margin_m": 0.01,
+  "seed_margin_m": 0.002,
+  "why": {
+    "world_m": "Certified clearance from either arm to the FURNITURE -- table, shelf, fence, mounting plates. It was 50 mm from commissioning until 2026-09-15: that is what an operator can see is clear from across the room, and far enough that the 1 kHz tracking error (~2 mm per arm) and the model's own error are noise beside it. 10 mm is what a shelf whose cubby is 0.216 m tall actually allows: shelfclear measured 0 of 37 demo poses clearing 50 mm along the path, so the bar had to be swept and chosen rather than assumed. It is the bar the certificate proves against, on the sphere covers.",
+    "arm_to_arm_m": "Certified clearance between the TWO ARMS.  10 mm since 2026-09-18, with the world and the self bar, on Peter's word: \"make everything just 10 mm for the free space motions.\"  It was 12 mm from 2026-09-15 (hover12 leg03 runs 12.7 mm and is a motion he intends to fly) and 50 mm before that.  A pose or a leg that SEEKS contact -- a grasp approach, calib_face_close -- declares its own per-pair bar and is unaffected: this policy is the free-space one.",
+    "self_m": "Certified clearance between two bodies of the SAME arm.  10 mm since 2026-09-18 with the other two (above).  It was 20 mm from commissioning, which is nearly as tight as the arm's own geometry allows -- link5 against the hand runs 22-23 mm at ordinary poses -- so lowering it to 10 loosens a bar that was rarely the binding one.  What it does NOT do is widen what \"self\" means: planning_utils.station.self_pair_checked still excludes the structural pairs the driver's own certificate excludes.",
+    "standoff_margin_m": "How far ABOVE its bar a designed station pose stands. A pose whose nearest geometry sits ON the bar has zero certified margin and no planner can reach it, because every planner carries some model error (VAMP's sphere cover of the box gripper, say). This margin is that error's whole budget: models/station_poses.json is designed at bar + this, and planned_home.BOX_COVER_PROTRUSION is derived from it.",
+    "seed_margin_m": "The seeder plans in a world grown by world_m + seed_margin_m; the certificate keeps world_m."
+  },
+  "provenance": {
+    "authority": "Peter Werner",
+    "extracted": "2026-09-09",
+    "extracted_from": "tools/scene_check.py HARDWARE_BAR / SELF_BAR / STANDOFF_MARGIN, unchanged in value",
+    "why_extracted": "shelfclear measured that at a 50 mm world bar NO shelf demo pose exists -- 0 of 37 candidates clear 50 mm along the path, against a cubby 0.216 m tall -- so the bars have to be swept and chosen. They were a constant in a module; a policy that is going to be chosen belongs in a file with its reasons.",
+    "history": [
+      "2026-09-09: extracted from scene_check.py at 50 / 50 / 20 / 10 mm, the commissioning values, unchanged by the extraction.",
+      "2026-09-09..2026-09-15: world_m and arm_to_arm_m under review, swept at 10/15, 15/20, 20/25, 25/30, 30/50 and 50/50 mm as clearance_policy_1015.json and clearance_policy_1012.json beside this file.",
+      "2026-09-15: 10/12/20/10 by Peter's word. The candidates are deleted; this file carries the numbers in force. In his own words at the station: arm-to-arm floor 15 -> 12 mm so hover12 leg03 (12.7 mm, arm1 link8 vs arm2 link1) is accepted; world 10 and self 20 unchanged. shelfclear vendors the same three numbers.",
+      "2026-09-18: 10/10/10/10 by Peter's word (free-space motions) -- \"make everything just 10 mm for the free space motions\".  arm_to_arm 12 -> 10 and self 20 -> 10; world and the stand-off margin were already 10.  The declared per-pair bars of legs that seek contact are unchanged.  The policy digest changes, so every certificate on file is stale.",
+      "2026-09-18: seed_margin_m added at 2 mm, its own number.  The seeder was padded by standoff_margin_m (10 mm) on 2026-09-18 and at that pad neither arm has an admissible approach to the row -- the bricks stand 69 mm apart and the pad cover takes 15 mm, so 5 and 10 mm refuse every approach and 2 mm flies six joint legs (docs/log/station-config-2026-09-15.md J.4).  standoff_margin_m keeps its pose-design meaning and is untouched; the two were one number and are now two.  seed_margin_m is NOT a bar, so it is not in the digest: no certificate changes when it moves."
+    ],
+    "change_procedure": "Edit this file, run planning_utils/tests/test_policy.py, planning_utils/fr3/test_clearance_policy.py and gui/backend/tests/test_station_poses_validate.py (every pose must still validate in the planner's inflated world), then re-run proof_station_poses. A lower bar does not re-certify old motions: every certificate names the bar it was taken against and carries this policy's digest."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "GENERATED": "planning_utils/limits.py --export. The C++ driver is the authority: every entry marked 'header' below is parsed out of drivers/franka-driver/fr3_limits.{h,cc} and is never transcribed into Python. Do not hand-edit; regenerate.",
+  "robot": "Franka FR3",
+  "ndof": 7,
+  "units": {
+    "position": "rad",
+    "velocity": "rad/s",
+    "acceleration": "rad/s^2",
+    "jerk": "rad/s^3"
+  },
+  "joint_order": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7"
+  ],
+  "envelope": {
+    "q_low": [
+      -2.9007,
+      -1.8361,
+      -2.9007,
+      -3.077,
+      -2.8763,
+      0.4398,
+      -3.0508
+    ],
+    "q_up": [
+      2.9007,
+      1.8361,
+      2.9007,
+      -0.1169,
+      2.8763,
+      4.6216,
+      3.0508
+    ],
+    "v_max": [
+      2.62,
+      2.62,
+      2.62,
+      2.62,
+      5.26,
+      4.18,
+      5.26
+    ],
+    "v_off": [
+      0.652,
+      0.25,
+      0.2005,
+      0.3542,
+      0.5738,
+      0.4885,
+      0.4592
+    ],
+    "a_dec": [
+      6.0,
+      2.585,
+      3.5,
+      4.0,
+      17.0,
+      5.5,
+      17.0
+    ],
+    "min_speed": 0.05
+  },
+  "soft_limits": {
+    "q_min": [
+      -2.7437,
+      -1.7837,
+      -2.9007,
+      -3.0421,
+      -2.8065,
+      0.5445,
+      -3.0159
+    ],
+    "q_max": [
+      2.7437,
+      1.7837,
+      2.9007,
+      -0.1518,
+      2.8065,
+      4.5169,
+      3.0159
+    ]
+  },
+  "constant_caps": {
+    "q_min": [
+      -2.9007,
+      -1.8361,
+      -2.9007,
+      -3.077,
+      -2.8763,
+      0.4398,
+      -3.0508
+    ],
+    "q_max": [
+      2.9007,
+      1.8361,
+      2.9007,
+      -0.1169,
+      2.8763,
+      4.6216,
+      3.0508
+    ],
+    "dq_max": [
+      2.62,
+      2.62,
+      2.62,
+      2.62,
+      5.26,
+      4.18,
+      5.26
+    ],
+    "ddq_max": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "dddq_max": [
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0
+    ],
+    "tau_max": [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0
+    ]
+  },
+  "gate_brake": {
+    "decel": 2.0,
+    "min_clearance_rad": 0.05
+  },
+  "driver_gate": {
+    "max_position_step": 0.15,
+    "command_timeout_sec": 0.01,
+    "tracking_fault_rad": 0.02,
+    "tracking_fault_ticks": 3,
+    "control_dt": 0.001
+  },
+  "formulas": {
+    "envelope": "per joint j and per side: (|v| + v_off[j])**2 <= 2 * a_dec[j] * d, where d is the distance to the stop the joint is moving toward (q_up[j] - q, or q - q_low[j]); |v| is additionally capped at v_max[j]. Solved for v: v_allowed(d) = clip(-v_off + sqrt(max(0, 2*a_dec*d)), 0, v_max).",
+    "envelope_utilization": "(|v| + v_off)**2 / (2 * a_dec * d_ahead); 1.0 is exactly the firmware curve and above it the motion-generator reflex fires. Zero below min_speed, where a brake ratio is not meaningful.",
+    "gate_brake_clearance": "stop = q + sign(v) * v**2 / (2 * gate_brake_decel); clearance = min(soft_q_max - stop, stop - soft_q_min), which must stay at or above gate_brake_min_clearance everywhere on the stream.",
+    "jerk": "the FCI gates the COMMAND STREAM's finite differences, not the dynamics: |d(ddq)/dt| <= dddq_max with dt = 1 ms."
+  },
+  "provenance": {
+    "header": "drivers/franka-driver/fr3_limits.{h,cc}: kFr3MaxJointVelocity, kFr3MaxJointAcceleration, kFr3DefaultMaxPositionStep, kFr3DefaultBrakeDecel, kFr3DefaultCommandTimeoutSec, kFr3DefaultTrackingFaultRad/Ticks",
+    "envelope": "fr3/joint_limits.yaml, which equals the robot's own firmware URDF <position_based_velocity_limits> element on current systems (libfranka >= 0.13, FR3 system >= 5.9)",
+    "soft_limits": "the FR3 datasheet soft position limits, a few centiradians inside the URDF table the envelope is anchored on; this station designs against these",
+    "jerk_and_torque": "the FCI signal gate (5000 rad/s^3 on the command stream) and the FR3 effort limits, 87/87/87/87/12/12/12 Nm"
+  },
+  "note": "These are the limits this station enforces on top of a constant velocity/acceleration box. A stream refused by any of them is named by check in the seam's report: 'preflight' for these, 'sweep' for the scene certificate."
+}

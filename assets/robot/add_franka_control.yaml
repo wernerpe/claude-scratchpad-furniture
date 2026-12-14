@@ -1,0 +1,24 @@
+directives:
+- add_model:
+    name: panda
+    file: package://drake_models/franka_description/urdf/panda_arm.urdf
+- add_weld:
+    parent: world
+    child: panda::panda_link0
+
+# The FinRay gripper the station arms actually carry (models/finray/,
+# provenance there). Welded: the plant stays a plain 7-DoF rigid arm.
+# panda_link8 is the mounting flange; the -45 deg yaw is the Franka hand
+# mount orientation, same as the hardware station scenarios.
+- add_model:
+    name: panda_hand
+    file: package://driver_models/finray/finray_hand_frozen.urdf
+- add_frame:
+    name: panda::hand_attach
+    X_PF:
+      base_frame: panda::panda_link8
+      translation: [0, 0.0, 0.0]
+      rotation: !Rpy { deg: [0.0, 0.0, -45.0]}
+- add_weld:
+    parent: panda::hand_attach
+    child: panda_hand::panda_hand

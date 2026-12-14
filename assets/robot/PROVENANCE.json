@@ -1,0 +1,452 @@
+{
+  "commit": "4b45e481b65bf74c9c4ab98c5a1da8002a85a1fb",
+  "monorepo": "~/git/bimanual-franka-cspace-experiments",
+  "generated_utc": "2026-09-23T17:37:55Z",
+  "generated_by": "scripts/sync_station.py regenerate",
+  "excluded": [
+    "local.json",
+    "cameras.json",
+    "provenance.json",
+    "PROVENANCE.md"
+  ],
+  "artifact_groups": [
+    {
+      "dest": "models",
+      "kind": "git",
+      "source": "models",
+      "tree": true,
+      "excluded_from_source": [
+        "BUILD.bazel"
+      ],
+      "n_files": 39,
+      "note": "the model tree, verbatim; BUILD.bazel dropped (it lists bazel targets fr3serve has no build for). models/package.xml is what makes package://driver_models resolve for both Drake and csdecomp."
+    },
+    {
+      "dest": "lcmtypes/fr3_command.lcm",
+      "kind": "git",
+      "source": "drivers/lcmtypes/fr3_command.lcm",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "the wire the driver decodes; its lcm-gen fingerprint is pinned in tests/test_vendored.py."
+    },
+    {
+      "dest": "local.json.example",
+      "kind": "git",
+      "source": "station/local.json.example",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "the shape of the secret local.json, which is NOT copied."
+    },
+    {
+      "dest": "station_flat.urdf",
+      "kind": "derived",
+      "source": "models/add_franka_control_with_scene_arm2.yaml",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "csdecomp-flattened station, visuals stripped, 14 DoF, wrist cameras in. Generated, not copied: regenerating it needs csdecomp and the monorepo's flattener, so `stage` reports it as unverifiable and `check` still re-hashes it."
+    },
+    {
+      "dest": "bin/franka_driver_v5",
+      "kind": "bazel",
+      "source": "bazel-bin/drivers/franka-driver/franka_driver_v5",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": ""
+    },
+    {
+      "dest": "bin/franka_hand_driver_v5",
+      "kind": "bazel",
+      "source": "bazel-bin/drivers/franka-driver/franka_hand_driver_v5",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": ""
+    },
+    {
+      "dest": "bin/fcisim_server",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": ""
+    },
+    {
+      "dest": "bin/lib/libdrake_lcm.so",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/drake++drake_dep_repositories+lcm/libdrake_lcm.so",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "on LD_LIBRARY_PATH; see station/bin/README.md."
+    },
+    {
+      "dest": "bin/lib/libdrake_marker.so",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/drake+/common/libdrake_marker.so",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": ""
+    },
+    {
+      "dest": "bin/data/libfcimodels_fcisim.so",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/_main/sim/fcisim/libfcimodels_fcisim.so",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "served for LoadModelLibrary; libfranka dlopen()s it."
+    },
+    {
+      "dest": "bin/data/fr3.urdf",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/_main/sim/fcisim/data/fr3.urdf",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "served for GetRobotModel; the driver's pinocchio reads it."
+    },
+    {
+      "dest": "bin/data/runfiles/_repo_mapping",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/_repo_mapping",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "bazel's repo-mapping table, which is how Drake's FindRunfile resolves 'drake' and 'drake_models' names to canonical repositories."
+    },
+    {
+      "dest": "bin/data/runfiles/drake+",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/drake+",
+      "tree": true,
+      "excluded_from_source": [],
+      "n_files": 9,
+      "note": "Drake's own resource root: the find_resource sentinel, package.xml and multibody/parsing/drake_models.json. Without it fcisim_server aborts before it ever binds."
+    },
+    {
+      "dest": "bin/data/runfiles/+external_repositories+drake_models/package.xml",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/drake++drake_dep_repositories+drake_models/package.xml",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "placed under the +external_repositories+drake_models name because that is what _repo_mapping resolves 'drake_models' to for the main repository; the two bazel repositories' package.xml are byte-identical."
+    },
+    {
+      "dest": "bin/data/runfiles/+external_repositories+drake_models/franka_description",
+      "kind": "bazel",
+      "source": "bazel-bin/sim/fcisim/fcisim_server.runfiles/+external_repositories+drake_models/franka_description",
+      "tree": true,
+      "excluded_from_source": [],
+      "n_files": 83,
+      "note": "the repo's pin of package://drake_models, byte-identical to what Drake would otherwise download into ~/.cache/drake/package_map/. Vendoring it is what makes station/ work offline."
+    },
+    {
+      "dest": "bin/README.md",
+      "kind": "fr3serve",
+      "source": "",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "what each binary needs, in prose."
+    },
+    {
+      "dest": "bin/launch.json",
+      "kind": "fr3serve",
+      "source": "",
+      "tree": false,
+      "excluded_from_source": [],
+      "n_files": 1,
+      "note": "the same thing machine-readable; fr3serve.config.Config reads it."
+    }
+  ],
+  "ungrouped": [],
+  "artifacts": {
+    "bin/README.md": "628ab80c2a99a675da3868d0d28c12a94e28db6d6421bf1d2f5c8e6259cad5fc",
+    "bin/data/fr3.urdf": "ae5083c02721a0f6e28e8aa9b0b2cfc9e89ac18fba1c3f5efb6c5dda1ab659db",
+    "bin/data/libfcimodels_fcisim.so": "111ccf4e37f48e457caaafd5988278bce2b4f9a76c8e7cab33d0474ad2217b74",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/LICENSE": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/LICENSE.TXT": "28f25b8ce7478695cd4b172102dcb31f34dba533d995de3538ea30426991bfc0",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/README.md": "9d3a613decf5e9f27408ff2dda85908b9b2770dad6892cf3d33fed3c68ea8340",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/finger.bin": "2443431a159b2cae17796027ecc6282e63a2b27d50bd35757f23e5987912db89",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/finger.gltf": "18f16a888101968b80eaed8d1001b9b72270ee42172321e90c9db079f9da0362",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand.bin": "cd9a2ec452be9dfafeed1fe979e75d4a147a328c55b48b56d750b1b6a7d0e19b",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand.gltf": "425cc9db86db3299789cdffe715d641ac774c79ac64187e286cba0f29be067c0",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand_color.ktx2": "049a7d6d3a9e1aa2fcc27f523cb22d45516c8d5a64c74a125d6001503e775145",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand_color.png": "13b32f85545660d62fb7445c5085b14d0eb3fb056cc298ca388489ec24cbd7c7",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand_normal.ktx2": "ceb0503470112bab0942de096ea5b5dddd2cd2831e9ba2c6e417515b0396c687",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand_normal.png": "c718f0e643235ed1593bd9d6d2f039eed142e990a27cd3d98c0c6e60e1539068",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand_occlusion_roughness_metallic.ktx2": "198858a1b2405bd75fe1b53fe749e1ac9520246bdfcc4b87019524ba13b0d073",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/hand_occlusion_roughness_metallic.png": "53bc67985e9931e26d6a5102eb3f1271dd3e8bd26b1b59c557e3ea6856ab32d2",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0.bin": "9a331758bb063d1d287e24ad5b5b786b2b6461ce7fe0c6f112b75111f8584b60",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0.gltf": "ea3033eb4d953d15a6500ebe568bd683cf193e7fc311f143ebe4ab9316ee4297",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0_color.ktx2": "e81114ce8d9934fc0d854914dce08dce4684d98557ddb925ccc5ad73f894f83b",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0_color.png": "baa01be094de0b9cdd31ee5d30e7a88c220097f950b4996eba7aa2ac7684bf8c",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0_normal.ktx2": "b80801989002a6619afe0fb40ab578dd630dc72eada2a3a47ef08bc37b7cc7f6",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0_normal.png": "21d8b20bd681f5d2cfe39d066f64f70bab2d7cc6eb8d1d8fe2cba8f0a8e92b24",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0_occlusion_roughness_metallic.ktx2": "8c09ad6390290aa76ee005b934978c2be371fffae8d8abf48c4fc6df342a97b8",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link0_occlusion_roughness_metallic.png": "fee94a2c31579f394012379e017245813e52f07cbc2d49ff0647581a5674d29f",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1.bin": "213c672d14c68676226b49ef20ab70c98862d437754b3c63680ca67d91c65719",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1.gltf": "45fc65c71a9a13734b85f2c43c6d3bff78157b62ecdc3ce26321a9e49fa1f48e",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1_color.ktx2": "3af64d141b8db8aef1f503d66dd71afafa85cb19d0ca4f7ba5a4cd16eb1ef397",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1_color.png": "fb3dee91b24e899ead98dc0b473f64b7520c93c127f32cc994b9f4dfa1650f1b",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1_normal.ktx2": "08b71d5a7cfa1efa3b9f3f70e04d22090188ecd4d90a1938074308d334018d51",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1_normal.png": "2460a3d3e92cf97e52b3e2e8b7d15028675ca9cbffbecc4c170bd63b88f1d7c1",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1_occlusion_roughness_metallic.ktx2": "bd90095dbe6fc56e26054dd261bf798b6a75b2b809b89afac8bde4ef5546eda8",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link1_occlusion_roughness_metallic.png": "ed3cebfa0c6ac0839264e0d043e0cfb4e44a086c64a547690edbdb4ae4aa9244",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2.bin": "005672817f29a118e77656995d1d0f5ce4f77c0f03645f198b88498553f94d38",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2.gltf": "be1838a03c2c2f17a2e32e2232e27792ebbbcd5996729b4d3dfca63ba20dcecb",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2_color.ktx2": "c14fce330c79571075a268a574cab3ff098380f9b1084f1bfef61958da7c5e25",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2_color.png": "0074ec4e39556cbf4a8304dcad49443d2d77fe93d06ef9a326a94005ae90131b",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2_normal.ktx2": "5f23e9cbf5ea80915097d7c5510bafcd6de777cdba13e93b721c38a3aa76d10c",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2_normal.png": "72d428d7926d6a89b0fd7d12d66b62fb4e0a136c297f3405cb6a22d45c90edd5",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2_occlusion_roughness_metallic.ktx2": "6bf923c4055d504493ec3746dbcace77a5a0ba144e75195538d81b0be8bfe4c3",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link2_occlusion_roughness_metallic.png": "255b63742d687af97c217a17e152f60da23713df69ef1877cd32ab9e30f80e40",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3.bin": "383296cae44b7ee280ab50ec9c8f77087cf76aa39a2f299b21a0cd5a81d7a7f7",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3.gltf": "f2e1cd87772c577908d910b7a1eb2987c90319388c56f4ab3c93a84478074ba5",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3_color.ktx2": "6022a5659c9b7a41b2861767b3ebb5a7fa8766843717dc44df360798819b35fc",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3_color.png": "6827a3f470ffb3db7836ab58c26eac2f898d27177a18065b05f5c16a41243a6a",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3_normal.ktx2": "30750b057fe7989dcbd1a2a3ce3f5692a5568cd97de698d9f2ce8b0413b6cf76",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3_normal.png": "b46f7292d2241a4155a181bf7ae0601c1ddaa8a5e3210d7881f7893111e2f1b1",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3_occlusion_roughness_metallic.ktx2": "bec107497bc37aef1814d22e705976818ba3b9955ddef261ee48356fe59c6378",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link3_occlusion_roughness_metallic.png": "18f7a440ff1edd86137dfafc3b1947d3256552cde7fc298fef2727aab67f7cf2",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4.bin": "e31bdb4e96066dcfd5bdd25193646a3903f119c750d59c95b6bfa42371a12d3c",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4.gltf": "f59ff4f6e68dc0cbc079720a0945f8bb353a2666f1692dd059289c1ed814054c",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4_color.ktx2": "a3661622631e624468ccd47b092cf9963ba468607d98ad0379628831b6224e3d",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4_color.png": "eee9b9908195ff1ac7ed22658e4d79d541346bff3e09bbc99dc187a97c4667e0",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4_normal.ktx2": "4b6deb1e218352ffcc398706a235d34cc9f7c94e18834dd393c66acb2f4ec6d1",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4_normal.png": "b40db67b5653d1e57b1d345f771b36d644249899fdcc8e2182677be370e11f53",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4_occlusion_roughness_metallic.ktx2": "3c7b738a35cad0cc78b32e256d9b58a027b9fe1f5ec49dc3120358925e5d5748",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link4_occlusion_roughness_metallic.png": "d7a38cf6cf52af718d0dc0798b9100803da746eca38abd39873784106e303da3",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5.bin": "184e732692ef8b8cce5aa8a1a9d50694840fee65e173a95bb2d40cb312f4ba83",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5.gltf": "75574871aae6c16079e33c9936f2bc30b5c65367c648c8f31f6854c950590723",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5_color.ktx2": "e25293c1def96a86290f66ad9ff4740cd31f418a92932a88944375a07df7bb14",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5_color.png": "58fae4fddd6d7c9713e111fa7afea756cc5827ab1dcfed030328a1029ddee849",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5_normal.ktx2": "3c17b57c7a6397802d97e30ac321127dccf3217ce2cc137e5da6a2b6fb9d63af",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5_normal.png": "1101ba81f74c40f7cad6a008bb2ed6bc2015a9a8b24b21dfbd3f936029e96af6",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5_occlusion_roughness_metallic.ktx2": "7a58702c36997fbaf0b439bf7943d028ecc28958409e91ec99b1e1e7c5f52883",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link5_occlusion_roughness_metallic.png": "056faf9f782a2f96a5adff17cd52375322498ab19bb55f7ea2d1f5061c0f9f73",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6.bin": "3933a0c84157e6055d8246cb54ba5d4abeb967cbc27ebbe0394ec15bf66fb2f7",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6.gltf": "e2ed6d9d8cf9291fe2b79fbaa3879f950ee03d66290fd4c48168c8a45b3f07db",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6_color.ktx2": "a471c01fc885ae657c3d05a48121dec2bf2c5f35ad17b04393185d1a0a3121e8",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6_color.png": "a3020c7fecd0726f6923331b36dfc084b78a26a2ed06e9436e1b18f003d04caf",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6_normal.ktx2": "667d66bf1b36c2efa2a9f7f4aaa52af527ae5362e094354ed3a0a7c7c0bfa80d",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6_normal.png": "89b49130b57bc6aaa4d9c3366532a9cdf5cb5c928ecfd72b6ee5c2d27b0653ee",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6_occlusion_roughness_metallic.ktx2": "419c1aced8fd4c323e19e2e16f489c0be10c46c0ce6e0eb1901ba3f843f827cc",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link6_occlusion_roughness_metallic.png": "b4942041828aadffffb60a1bb52d245758bb2080d88bc3c570734eefd50a4dea",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7.bin": "c66930e04417be6ce87e8996c2b3046ba72f4dea8d1671a75fca4ddf4f6927cc",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7.gltf": "57ecfff01c3fe9c3f42148c02527600ec9ff035c539f5d2ddf081f8c3575733d",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7_color.ktx2": "16012ec8665802fed52abb54ac999d1b6a948b48d20c217109f1c0c74b87ef69",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7_color.png": "fa410f5cf2dc77331c38b4171f77887b028cc7eeaaa2fc3f30e64d6187b09701",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7_normal.ktx2": "da69c30c158a2fc666a456f17b3f353dbebfb01fc560092f359724bd414c52bd",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7_normal.png": "c860bb863a5bf1fb052419933f7068a6240c63e84caf898bed2c7f53d4bf01f6",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7_occlusion_roughness_metallic.ktx2": "0f2b74e182ff8adde9075a351ead6674c862c1ef30518d88df612d3fa8962796",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/meshes/visual/link7_occlusion_roughness_metallic.png": "b0616fa8e7a8426c28fbeb19ee31172b0576f9fbad3f047d08c7d0eec29d577e",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/urdf/hand.urdf": "98326b4afa92efdfbc3cccc44d7feeaf52f366d28fb70a32ae527479c365f132",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/urdf/panda_arm.urdf": "23670650490e079270204a1ae87ed1d0889e9da228528ec62fdfd6900d807384",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/urdf/panda_arm_hand.urdf": "a630e909f076d5b3867018a50dd2caa9363ab21fa6f4cf8f73a66c4288aa6dcc",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/urdf/panda_arm_hand_link5split.urdf": "ea0519697a92b8b90fb8c250095a3dbce33a8a57f908963dbf8affa6011fb0e3",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/urdf/panda_arm_link5split.urdf": "ffca6b676ed168a9d427388bdc0ef5a436d27bfb20ef1cba93eb88d9f430bd9b",
+    "bin/data/runfiles/+external_repositories+drake_models/franka_description/urdf/panda_hand.urdf": "15b8337b00843d1474302acc32c82e4b82c9d1e55d7bb93e7dd2797edc500f0f",
+    "bin/data/runfiles/+external_repositories+drake_models/package.xml": "0a0569f120bff6bc26d83831737f2a6246f3154905aef2ee5a3dec1dbd624849",
+    "bin/data/runfiles/_repo_mapping": "fcd54c59f2c5be4712dc069a4141eebaf15e48216c240038ab44dae90b4bc633",
+    "bin/data/runfiles/drake+/.drake-find_resource-sentinel": "2f92cd34dded88bbcfc1cc34780ff4154172f336f39fe3570a1683c30018333b",
+    "bin/data/runfiles/drake+/common/libdrake_marker.so": "98033e5ee74d4ca72b6eab440750d5273006b2436759beeed4afad7bd4e6958d",
+    "bin/data/runfiles/drake+/geometry/meshcat.html": "c7b1fbeff09e818e039671f7e6f4c8c2a3311fc16a9657b9a1ae93ee380f2aaf",
+    "bin/data/runfiles/drake+/geometry/meshcat.ico": "623e791ddeff5d7748d89c7423720f61daea9389520f803d1d66ecb33775225b",
+    "bin/data/runfiles/drake+/geometry/meshcat.js": "fd7d33b45bc39451c41560ec1bcd7d0050e4b5c66980c743854435c431c09384",
+    "bin/data/runfiles/drake+/geometry/stats.min.js": "8bb227a9971bbaa538b2732e1fec53a5dac300a494458a0324b9df55ab03f330",
+    "bin/data/runfiles/drake+/multibody/parsing/drake_models.json": "ecf73eb2a7c929392b6b2aeb52e7ab9afed0c517db23603130c32665edf272dc",
+    "bin/data/runfiles/drake+/multibody/parsing/package_downloader.py": "6fb3321f8cdbfa04218fd138ce1a88f7b0b4f4a753774afdb46770e8aef63dfb",
+    "bin/data/runfiles/drake+/package.xml": "2d95d5881c6fad4222b7656ca0d1a0a4ef0bb777cb99ff620492e9e8b4dcdb3c",
+    "bin/fcisim_server": "be220fa0399da9e45dd513bf729daacdb08bc53c59c7e21ad89a34b0e495a4a8",
+    "bin/franka_driver_v5": "4182e1342e01bc924814c6bca5a4fff31ab5e5a4c67128fb5db07c4071ed7afa",
+    "bin/franka_hand_driver_v5": "e74a124197558a50a2a01c3bd2fa1839fab210c7e18378e5e0760120e8768a96",
+    "bin/launch.json": "fe4493d6032c6ccb7c3dadd19d47c1dd7662f076a3443c611f6afbb52528bcac",
+    "bin/lib/libdrake_lcm.so": "27e97e3101300086273b9ab925b754cb18efe7f26cc713ea3d2cdacacce40da7",
+    "bin/lib/libdrake_marker.so": "98033e5ee74d4ca72b6eab440750d5273006b2436759beeed4afad7bd4e6958d",
+    "lcmtypes/fr3_command.lcm": "4d3cd4a60c46154f8f29d19556ef9fce95b14d02a7660de95c7fbdbe6bd1fa26",
+    "local.json.example": "d75a75ede2a412ced8a95ac00eeb36351c83fae40ab099a53de72871fa3f58f1",
+    "models/add_franka_control.yaml": "6a9bde778b3efd62c886a709e7e32b6365d3c984b218ac1c833cf45f8a522121",
+    "models/add_franka_control_with_frozen_hand.yaml": "6cdd0e6a274f000675fb85df94f5a2ca7bdc9d8824b962a284f694563304792c",
+    "models/add_franka_control_with_scene.yaml": "bd3048b1789331f9080b3ac4f92820aa3b84c859f444805786857b51af4037e5",
+    "models/add_franka_control_with_scene_arm2.yaml": "883a9d2aa7da43c045a68ebd8ee65bb240b74ca555b0ac54a12d0fb047dd90cf",
+    "models/add_franka_control_with_scene_arm2_110.yaml": "04768d4b46913a96d6cd777cef018952c8d8bb3136a97a65d5615819db25c007",
+    "models/add_franka_control_with_scene_arm2_noshelf.yaml": "60556181d7b53de5435a706276ea93e4ba462809ee066d37fe057e37d9dca079",
+    "models/add_station_arm2_articulated.yaml": "7b033ec6bdade465b66dfb491c4bbd5c3bdab504d6c7173b04bf4aef0abc2e3a",
+    "models/add_station_arm2_articulated_110.yaml": "eb50fdb00b418e1834b166850f94d8d7858e20a19b6a540a40c79cc99fdf8754",
+    "models/add_station_arm2_articulated_noshelf.yaml": "5f55a91988c3f25f94460b7ee4141d9bf7416f5593e0eb05b75e8d59078703cc",
+    "models/add_station_fence.yaml": "06d2eb32452607ddc06f3742a1185862596ba9678fb6be14c236f21f89e7cf95",
+    "models/add_station_fence_ceiling.yaml": "90216a0c2cee56a41ba32488e595624fc478ed57769ca754c0a5bcb1fe88af72",
+    "models/add_station_furniture.yaml": "18ec1c506894f65c5ebe89e6d20e7c3474fdb045004bf431f1ed41b772f1b930",
+    "models/add_station_furniture_110.yaml": "e7023641855134dc6f49ae8875dcc27165bf2cc5d2be8a34d0b57d86f42e6bfa",
+    "models/add_station_furniture_noshelf.yaml": "b805d5227f14184df372853a52a44948546d148540e19e4082e181a625134f12",
+    "models/add_station_scene.yaml": "e520cb404ba9e1697be87a614e1172b923680784156cd5efd123e44a8c089f3e",
+    "models/add_station_wrist_cameras.yaml": "50f58c7d73d79c39bef145a4becb8d87af19546c26023a29e201e8a6bdbb1a5a",
+    "models/clearance_policy.json": "7b826e8390578f789a83d604adc7ff020dc77c031c9bef9d37a8db10e7ce87cb",
+    "models/finray/PROVENANCE.md": "101f30e9e594022452f9aa6bb85a03fb7d54ab3ea87fd7332d0c22e3795147e7",
+    "models/finray/finray_hand_frozen.urdf": "3bdc50c2ed7d588ff0073a4cd45a0096abdc97c541d63119d7fd577e912df3fc",
+    "models/finray/meshes/franka_finger_holder_left_normals.obj": "db3680e812407942f5d3d91e327314bc3da9c9973236fa46f6842fbb93014e13",
+    "models/finray/meshes/franka_finger_holder_right_normals.obj": "a4b5ad7dbf83fea3641d5d60b01695198d35f33296cd90f1a93864b122a4c91d",
+    "models/finray/meshes/soft_gripper_finger_normals.obj": "3a2197d35e46a316e815184b09cb2e564f86ce0a95bb2990c91341100576af2b",
+    "models/fr3_limits.json": "e187df37c38860e894fe295390b08db9e6d3c39afa113295f3a759dee39cc200",
+    "models/package.xml": "5806618b82515f14d0060f3589602a9cbd4d4048860b49d3ea9eb21a2d2754ad",
+    "models/panda_hand_frozen.urdf": "515dc97e62450b9d59e94ed5d651b26273cbf39229f0d529cef00128c677f416",
+    "models/station_calibration.json": "0480ee21d71521c0ae1690c6483ad5a9b9c29f00d567c04fc65cab5aca504a36",
+    "models/station_calibration_110.json": "24586cb4f8137d5fc29ae5ba03185268dfe0fb097c1a35b8ded72f82387c7592",
+    "models/station_poses.json": "ad531cbabafa1b6aef78f8cd31a4f70e5bb401b0ea216ed75d443b8177dfbfac",
+    "models/station_scene/PROVENANCE.md": "6625582d75cb52e5a435668beaac72fe8295cff0a0d98086811cb3bf34f10205",
+    "models/station_scene/arm1_plate.urdf": "11815973dd4d238a436df882826e7b158de8f8a2a60b037d91ea6531569b74d3",
+    "models/station_scene/arm2_plate.urdf": "c3bb29475a9effece028f0bf764b6b38ee44c355b7c64e92caecbaf24faf21f7",
+    "models/station_scene/franka_table.urdf": "3cc36b69dd70550fe5198ec7549f0e87e9d63c9ca05819897667ccd1f056f468",
+    "models/station_scene/franka_table_decimated.mtl": "f5b029233831baaf7b72e173ff819fd7c097432035ec20439eee920b2e5e3dce",
+    "models/station_scene/franka_table_decimated.obj": "8b2e4bfc6312507aa7bb703600d29a383524f5dcd48c087ec6af3f2f9350384a",
+    "models/station_scene/panda_arm_parked.urdf": "20bca8cafae7a671ee5f3c2fe2d99ccd1eadd0f75ebd531c583bd1f2b64abaef",
+    "models/station_scene/simple_shelf.urdf": "eb94c22fe55a782dee53e449935ed9592bf6bda43e5669512768b036cb48dfb5",
+    "models/station_scene/station_fence.urdf": "e368abde8d0d7d1bdd2a9b465300d3b81b8df1a881aae49f91cfd61305bcb2c3",
+    "models/station_scene/station_fence_ceiling.urdf": "6bcfc7ac799367144837266d50092e7eaf4ffa7bfe9f974077a633951579b0b7",
+    "models/station_scene/wrist_camera.urdf": "57c78a6f780a117340c17fd20bf37441b987a925dc1329971ffb8e987661ec53",
+    "station_flat.urdf": "a3f6f5e01b73bcc28011fc08d37eb26241a5a6eeda442cac06eb7d75a6402a3d"
+  },
+  "vendored": {
+    "driver_watchdog.py": {
+      "source": "drivers/tools/driver_watchdog.py",
+      "sha256_source": "9844104a100ff9503ada28019f49d231753d9817ef35e27eb2aebb4f3e38d697",
+      "sha256_vendored": "6011fbf0a535c29fa16c4cd6b003884d20f1ca7a6bc5fbcff90ac8bf5ad91489",
+      "patches": [
+        "none."
+      ]
+    },
+    "fr3_sender.py": {
+      "source": "drivers/tools/fr3_sender.py",
+      "sha256_source": "50b9c65676648f3d2a7796f974fd710a2da4f971c6662109e1d092635a4a3cad",
+      "sha256_vendored": "270ed843cca39932d5be48954068097d3ed14c8b4efbaa2ae8f62cf20bc90300",
+      "patches": [
+        "`from .wire import Bundle`",
+        "the two sys.path inserts dropped"
+      ]
+    },
+    "gate.py": {
+      "source": "planning_utils/gate.py",
+      "sha256_source": "f4aff0cb4858d6cfc0b83e174a48d2fe9b030ce0ca0d7b17517ced1adfc97b6c",
+      "sha256_vendored": "2918b125e62047b32dc623ed9a3e4c60396af24beffb144eee9041b754fc813f",
+      "patches": [
+        "none needed: its `from .limits import ...` already resolves inside this package"
+      ]
+    },
+    "hands.py": {
+      "source": "station/hands.py",
+      "sha256_source": "1a164fb277644294c0f23a3a716527896bf6badf8b409041ff2afb6c7fd6f569",
+      "sha256_vendored": "29592df9586e7e255a23883a17a7be5d5d3b04440e5b46bf0fcb70f0a6f81bcf",
+      "patches": [
+        "the gripper block read locally out of station/models/station_calibration.json (effective_width/jaw_width/FINRAY_INSET_M reproduced from planning_utils/station.py)",
+        "target_for generalised to (width_m, force_n) with both caps applied",
+        "FakeHand/HandDriver.command take force_n and report target_jaw_m"
+      ]
+    },
+    "limits.py": {
+      "source": "planning_utils/limits.py",
+      "sha256_source": "5d689b12ce332c0c99da1030ace2faa6add3a649323685f40f240e02c386e821",
+      "sha256_vendored": "5a532f609269465357034048d6af96c1b9b7512977d3c35e07adcb92eac577ea",
+      "patches": [
+        "DEFAULT_LIMITS_PATH -> station/models/fr3_limits.json",
+        "the C++ authority paths moved behind $FR3SERVE_MONOREPO (not vendored)",
+        "drake_limits()'s bmtpcs/pydrake import raises a named ImportError"
+      ]
+    },
+    "procman.py": {
+      "source": "station/procman.py",
+      "sha256_source": "70ffa97d5af1163a8468f9fde17626d35f03f257edda15a7b29b4fcdb0ac245c",
+      "sha256_vendored": "0af8bb0fd004db78b9cc694300223878e78cf55bcf3344b3eb33461d1cf55520",
+      "patches": [
+        "station.config's rt_available()/apply_lcm_env() restated locally (apply_lcm_env also folds in cfg.env())",
+        "the Config type hint dropped",
+        "cwd falls back to Path.cwd() when the config has no .repo"
+      ]
+    },
+    "relay.py": {
+      "source": "station/relay.py",
+      "sha256_source": "72df9ec1415f3481bad07d369ae5b3d7bca1e877290daf98de75430e42d1f1e5",
+      "sha256_vendored": "0927ffb4660455d4bf55495d09d904630d39e8debfa000af105a49345076f3aa",
+      "patches": [
+        "none -- the docstring's 127.0.0.2/2337 are the console's, fr3serve uses 127.0.0.4/.5 -> 4337/5337 (DESIGN.md section 2) and passes both as arguments"
+      ]
+    },
+    "retime.py": {
+      "source": "planning_utils/retime.py",
+      "sha256_source": "1439b2be0c02e6caaefc4074324ae4cc3d4dc072a720027fdd843e076c4f87df",
+      "sha256_vendored": "2911c1d8fdfa774e5c856dfa93367ea1fece60b05e43bb47b43695bd31fa03c3",
+      "patches": [
+        "`from .limits ...` (`.trajectories` already relative)",
+        "time_stretched()'s pybezier import raises a named ImportError"
+      ]
+    },
+    "sil_sender.py": {
+      "source": "sim/fcisim/sil_sender.py",
+      "sha256_source": "a899541eb186accc7386000c18bfcc673f93230f8ba4bb43b63b6a273c39bd79",
+      "sha256_vendored": "61d339a62cf13e18c3d6c2d307a7816f9a5733fbbadfe44b1f42e4d88b04f9f1",
+      "patches": [
+        "`from . import fr3_sender`, `from .wire import Bundle`",
+        "the sys.path inserts dropped"
+      ]
+    },
+    "trajectories.py": {
+      "source": "planning_utils/trajectories.py",
+      "sha256_source": "57073366ee3c5153bd53526d8e625e2e4ec8d5cd8485ad36f1807ea9b5e0f7a4",
+      "sha256_vendored": "d0425fb3cf551e27aad230d09248b008fde12a9bb112bdcaad292a25ba90df8a",
+      "patches": [
+        "`from .limits ...`",
+        "Q_HOME_PANDA_LEGACY replaced by the literal Panda ready pose [0, -0.785, 0, -2.356, 0, 1.571, 0.785] (= station_poses.json home_both.arms.1)"
+      ]
+    },
+    "udpm.py": {
+      "source": "station/udpm.py",
+      "sha256_source": "9f248a7748bbbcf0b84845e728698a203cecc5cb817dbc6d551d6201f10257d4",
+      "sha256_vendored": "d48b13e78dea15c22301b1b932e63dd75f5f4a936a37ff5b83a86414dca0e93a",
+      "patches": [
+        "`from .fr3_sender import ...`",
+        "the sys.path insert dropped"
+      ]
+    },
+    "urdf_text.py": {
+      "source": "planner/src/bmtpcs/oracles/urdf_text.py",
+      "sha256_source": "c3266dc43378972738805631597afd1494a11b4f71f5271657438eaf2c500ee8",
+      "sha256_vendored": "00b5fdaad7786b1c12204b15eec3e80c0e331e1236171546a6fea181b6d4af92",
+      "patches": [
+        "functions only -- the two modules' free functions, no oracle class, no csdecomp import"
+      ],
+      "also_from": [
+        "planner/src/bmtpcs/oracles/csdecomp_gpu.py"
+      ],
+      "sha256_also_from": {
+        "planner/src/bmtpcs/oracles/csdecomp_gpu.py": "fef4a714e2c58bd49dca93e19c341e502609f16cdf34a77c9d1729fd06bb366f"
+      }
+    },
+    "wire.py": {
+      "source": "planning_utils/wire.py",
+      "sha256_source": "4ca2a6070deeff0ea7256013c19ececb7e1506a02c02548ff9d11fcbb1f9d0d0",
+      "sha256_vendored": "74218b23543fbead2560cd6bdf50553ff7ad44e82726f9d0bf895e9c7657a586",
+      "patches": [
+        "`from .limits import JOINT_LIMITS` kept (it resolves inside this package)",
+        "to_composite/bundle_from_iterate raise ImportError naming the missing pybezier/bmtpcs"
+      ]
+    }
+  },
+  "digests": {
+    "station_flat_urdf_sha256": "a3f6f5e01b73bcc28011fc08d37eb26241a5a6eeda442cac06eb7d75a6402a3d",
+    "station_model_digest": {
+      "value": "352053c6c89f26676a26eec1d3a26a864be57e9ebf0a8b90b7ac08a6dc44ac38",
+      "variant": "with_shelf",
+      "root": "models/add_franka_control_with_scene_arm2.yaml",
+      "method": "planning_utils.station.model_digest: sha256 over each file the directive root reads, in sorted order, as sha256(path_relative_to_models + NUL + sha256(bytes)); models/package.xml is included, package://drake_models is not.",
+      "note": "This is the number a monorepo certificate carries. It is NOT the sha256 of station_flat.urdf -- DESIGN.md section 6's 'sha256 of the flat text' describes that other number, which is digests.station_flat_urdf_sha256."
+    }
+  },
+  "copied_at": "2026-09-23T18:31:19Z"
+}

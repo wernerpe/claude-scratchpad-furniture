@@ -1,0 +1,162 @@
+{
+  "station": "fr3drivers two-arm FR3 station",
+  "description": "The station BEFORE the 2026-09-08 re-bolt: arm 2 at 1.10 m. NOT the model of record any more. Kept because the powered sessions 1 and 2 recorded real arm-2 JOINT configurations at this base (tools/station_poses/session{1,2}_start.json), so replaying them -- gui/backend/proof_session1.py and proof_session2.py, both started with --station-calibration=110 -- has to place arm 2 where those numbers were taken. The shelf, the fence, the plates and the table are the same physical objects as in the record and are described identically; only arm 2's base differs.",
+  "model_suffix": "_110",
+  "variants": [
+    "with_shelf"
+  ],
+  "arm2_base": {
+    "xyz": [
+      1.1,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 180.0,
+    "provenance": {
+      "source": "design",
+      "date": "2026-08-31",
+      "method": "Vendored from the hardware scenario scenarios/dual_arm_hardware_taskspace.yaml the FinRay gripper was taken from (models/station_scene/PROVENANCE.md); never measured on the physical station. SUPERSEDED on 2026-09-08, when Peter re-bolted arm 2 to 0.70 m: this file is the station as it stood BEFORE that, and the model of record is now models/station_calibration.json."
+    }
+  },
+  "arm1_plate": {
+    "size_xyz_m": [
+      0.3,
+      0.3,
+      0.008
+    ],
+    "center_offset_xy_m": [
+      -0.05,
+      0.0
+    ],
+    "top_z_m": 0.0,
+    "provenance": {
+      "source": "design",
+      "date": "2026-09-18",
+      "method": "The station's real mounting plate, taken from the old franka_manipulation_station model of record: assets/base_plate/base_plate.urdf is a 0.30 x 0.30 x 0.008 m box and scenarios/dual_arm_shelf_hand_frozen_sphere_hands.yaml welds it to that arm's panda_link0 at [-0.05, 0.0, -0.004] -- so the plate's TOP face is the arm's base plane (top_z_m = 0), its BOTTOM face is at -0.008 m, which is exactly the table's top face (table.top_z_m), and its centre sits 5 cm behind the base along the arm's own -x. This replaces the 0.25 x 0.25 x 0.02 placeholder of 2026-09-08, which was centred under the base and sank 12 mm into the table. Peter, 2026-09-18: 'the baseplates of the arms are not correctly placed. the old franka station code did that correctly.'  The plate URDF is one shared file, so the 1.10 m record carries the same plate: it is the same physical object, and the placeholder was a guess in both calibrations."
+    }
+  },
+  "arm2_plate": {
+    "size_xyz_m": [
+      0.3,
+      0.3,
+      0.008
+    ],
+    "center_offset_xy_m": [
+      -0.05,
+      0.0
+    ],
+    "top_z_m": 0.0,
+    "provenance": {
+      "source": "design",
+      "date": "2026-09-18",
+      "method": "The station's real mounting plate, taken from the old franka_manipulation_station model of record: assets/base_plate/base_plate.urdf is a 0.30 x 0.30 x 0.008 m box and scenarios/dual_arm_shelf_hand_frozen_sphere_hands.yaml welds it to that arm's panda_link0 at [-0.05, 0.0, -0.004] -- so the plate's TOP face is the arm's base plane (top_z_m = 0), its BOTTOM face is at -0.008 m, which is exactly the table's top face (table.top_z_m), and its centre sits 5 cm behind the base along the arm's own -x. This replaces the 0.25 x 0.25 x 0.02 placeholder of 2026-09-08, which was centred under the base and sank 12 mm into the table. Peter, 2026-09-18: 'the baseplates of the arms are not correctly placed. the old franka station code did that correctly.'  The same plate under arm 2's panda_link0, carried by arm2_base and by that arm's yaw, so the 5 cm overhang follows the arm through a re-bolt.  The plate URDF is one shared file, so the 1.10 m record carries the same plate: it is the same physical object, and the placeholder was a guess in both calibrations."
+    }
+  },
+  "table": {
+    "top_z_m": -0.008,
+    "provenance": {
+      "source": "design",
+      "date": "2026-09-08",
+      "method": "DERIVED, not a free parameter: models/station_scene/franka_table.urdf collision box 2.0 x 1.5 x 0.2 at table_link (0, 0, 0.585), welded at (0.35, 0.2, -0.693) Rz(180 deg) -> top face z = -0.008. Carried here so tools/station_model.py can compare it with the plate thickness: an arm standing on a plate of thickness t wants the table top at -t. It is -0.008 against a 0.02 m plate. Reported, never silently reconciled."
+    }
+  },
+  "shelf": {
+    "xyz": [
+      0.35,
+      -0.72,
+      -0.752
+    ],
+    "yaw_deg": 0.0,
+    "provenance": {
+      "source": "measured",
+      "date": "2026-09-08",
+      "method": "Finger-contact gauge with arm 1 (readout of the left finger's lowest model point): middle board top 0.5276 m vs modeled 0.519 (+8.6 mm), third board 0.7926 vs 0.785 (+7.6 mm); the board spacing matches the URDF to 1 mm, so the whole shelf is raised +8 mm in z (Peter: 7-8 mm). Top board not reached. x, y and yaw are still design values."
+    },
+    "geometry": {
+      "board_size_xy_m": [
+        0.9,
+        0.3
+      ],
+      "board_thickness_m": 0.05,
+      "board_top_z_m": [
+        0.05,
+        0.858,
+        1.279,
+        1.545,
+        1.81
+      ],
+      "front_face_y_m": 0.15,
+      "post_section_xy_m": [
+        0.04,
+        0.04
+      ],
+      "post_visual_section_xy_m": [
+        0.039,
+        0.039
+      ],
+      "post_height_m": 1.81,
+      "post_center_x_m": [
+        -0.43,
+        0.43
+      ],
+      "post_center_y_m": [
+        -0.13,
+        0.13
+      ],
+      "provenance": {
+        "date": "2026-09-08",
+        "method": "Read off models/station_scene/simple_shelf.urdf, which came in with the scenario and has never been checked against the physical shelf -- Peter, 2026-09-08: 'it looks like the shelf heights are not accurate. we will need to look into that.' Every field is therefore urdf-guess until it is measured; sil/figures/station_measurements.md is the sheet that says what to measure and which field it goes in. All lengths are SHELF-LOCAL (z above the shelf's base plane, +y toward the arms); the shelf pose above puts them in the world. tools/station_model.py generates station_scene/simple_shelf.urdf from this block, so a measured number needs no URDF edit.",
+        "source": {
+          "board_size_xy_m": "urdf-guess",
+          "board_thickness_m": "urdf-guess",
+          "board_top_z_m": "urdf-guess",
+          "front_face_y_m": "urdf-guess",
+          "post_section_xy_m": "urdf-guess",
+          "post_visual_section_xy_m": "urdf-guess",
+          "post_height_m": "urdf-guess",
+          "post_center_x_m": "urdf-guess",
+          "post_center_y_m": "urdf-guess"
+        }
+      }
+    }
+  },
+  "fence": {
+    "pocket_margin_m": 0.2,
+    "provenance": {
+      "source": "design",
+      "date": "2026-09-08",
+      "method": "Peter, 2026-09-08: 'the blue walls hugging the shelf ruined my original directive. move the ones around the shelf further out. i wanted the grippers horizontal reaching around the black parts of the shelf.' The three shelf-pocket walls (west / east / back) stand this far OUTSIDE the shelf's own footprint instead of flush with it, and the two table-edge walls beside the shelf give way to the wider pocket mouth. 0.0 reproduces the fence as it was hand-written before 2026-09-08. The table-edge walls themselves are untouched."
+    }
+  },
+  "wrist_camera": {
+    "description": "The Intel RealSense D435 on Franka's 3D-printed camera mount, as ONE envelope box per hand. present=false is how a station without cameras is spelled, and it is the only line to change. The box is mount + camera + the cable-tie strain relief, axis-aligned with the hand frame; the camera's own cable is NOT in it. The two arms carry the same mount and are written out separately (the idiom of arm1_plate / arm2_plate), so one arm can be corrected without the other.",
+    "present": true,
+    "size_xyz_m": [
+      0.048,
+      0.09,
+      0.065
+    ],
+    "X_HC": {
+      "xyz": [
+        0.039,
+        0.0,
+        0.0325
+      ],
+      "rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "side": "x_plus",
+    "arms": {
+      "arm1": {},
+      "arm2": {}
+    },
+    "provenance": {
+      "source": "design",
+      "date": "2026-09-21",
+      "method": "Franka guide R02241 v1.1 '3D Printable Camera Mount' (https://download.franka.de/camera_mount_guide.pdf) and its own STL (camera_mount_guide.zip, RealSenseD435_Camera_Mount.STL, binary, 295 768 triangles). The STL's bounding box is 48.00 x 60.00 x 49.95 mm; in it the M6 through-hole (r 3.50 mm, z 7.5..19.45 mm, with an 11 mm head bore above it) stands at (38.0, 30.0) and the mount's mating rim is the z = 0 face. The camera bolts to the plate's top face through the two M3 holes (r 1.70 mm, counterbored r 3.25 mm from below) at (13.0, 7.5) and (13.0, 52.5) -- 45.0 mm apart, which is the D435's own mounting-hole spacing -- so a 90 x 25 x 25 mm D435 (datasheet) sits centred on them, spanning 0.5..25.5 in the mount's x, -15..75 in its y and 39.95..64.95 in its z. ASSUMED, because no file in this repo carries the hand's threaded holes: the M6 hole the mount uses is at radius 25.0 mm from the hand's centre axis on the hand's own x (the broad-face direction), in the plane z_H = 0, which is the ISO 9409-1-50-4-M6 flange bolt circle the Franka Hand is built on, and the mount's mating rim lies on the hand's z_H = 0 face. THE ASSUMPTION IS CHECKED AGAINST THE GUIDE'S OWN DRAWING (figure 1) AND REPRODUCES BOTH ITS DIMENSIONS: the assembled height from the mating face to the camera's far face is 64.95 mm against the drawing's 65.0, and the camera's centre lands at x_H = 50.0 mm from the hand's centre axis against the drawing's 50.0. The box is the union of the mount's own bbox and the camera, mapped into the hand frame by x_H = 63 - x_M, y_H = 30 - y_M, z_H = z_M: x 15..63, y -45..45, z 0..65 (the z rounded up from 64.95 to the guide's 65.0, which is conservative). side 'x_plus' is the +x broad face and is the ASSUMED one -- the guide's figure shows one face and the two are mirror images; 'x_minus' negates X_HC.xyz[0] and is the whole of the correction. The camera's MASS is not modelled: the box is collision geometry on a zero-mass welded link, so models/finray/PROVENANCE.md's composite flange load is unchanged and Franka Desk's end-effector load is not this file's to move."
+    }
+  }
+}

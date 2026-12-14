@@ -1,0 +1,10 @@
+# The arm + gripper (the controller model, unchanged) plus the station
+# scene as welded static geometry. This is the default model of the fcisim
+# PLANT and the GUI viewer -- the world the arm moves in. The driver's
+# controller model stays add_franka_control.yaml alone: inverse dynamics
+# must not see furniture (sil/fcisim/fcisim_plant_test.cc asserts the split).
+directives:
+- add_directives:
+    file: package://driver_models/add_franka_control.yaml
+- add_directives:
+    file: package://driver_models/add_station_scene.yaml

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===================================================================== -->
+<!-- FinRay gripper, frozen open: the standard Franka Hand body carrying   -->
+<!-- TRI FinRay fingers (printed holder + soft TPU finger), fingers fixed  -->
+<!-- at the fully-open 0.08 m stroke. This is the end effector on the      -->
+<!-- station's arms. models/finray/PROVENANCE.md has the source and the    -->
+<!-- inertial assumptions; the mount is panda_link8 + Rz(-45 deg), made in -->
+<!-- models/add_franka_control.yaml.                                       -->
+<!-- ===================================================================== -->
+<robot name="finray_hand">
+  <material name="gray">
+    <color rgba="0.5 0.5 0.5 1.0"/>
+  </material>
+  <material name="blue">
+    <color rgba="0.1 0.1 0.8 1.0"/>
+  </material>
+  <link name="panda_hand">
+    <inertial>
+      <mass value="0.73"/>
+      <origin xyz="0 0.0015244 0.0275912" rpy="0 0 0"/>
+      <inertia ixx="0.00278560230025" ixy="0.0" ixz="0.0" iyy="0.000400033405336" iyz="0.0" izz="0.00256378041832"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://drake_models/franka_description/meshes/visual/hand.gltf"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.06 0.015"/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.06 0.03"/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.03"/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0.06 0.03"/>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_leftfinger">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0 0.0145644 0.0227941" rpy="0 0 0"/>
+      <inertia ixx="3.01220925051e-05" ixy="0.0" ixz="0.0" iyy="2.95873808038e-05" iyz="0.0" izz="6.95125211657e-06"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 1.57" xyz="0 0 -0.058"/>
+      <geometry>
+        <mesh filename="package://driver_models/finray/meshes/franka_finger_holder_left_normals.obj" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+    <visual>
+      <origin rpy="3.14 0 1.57" xyz="0.013 0 0.023"/>
+      <geometry>
+        <mesh filename="package://driver_models/finray/meshes/soft_gripper_finger_normals.obj" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.039999924 0.025800001000000003 0.123364487"/>
+      </geometry>
+      <origin rpy="3.14 -0.0 1.57" xyz="0 0.02 0.0855"/>
+    </collision>
+  </link>
+  <link name="panda_rightfinger">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0 0.0145644 0.0227941" rpy="0 0 3.14159265359"/>
+      <inertia ixx="3.01220925051e-05" ixy="0.0" ixz="0.0" iyy="2.95873808038e-05" iyz="0.0" izz="6.95125211657e-06"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 1.57" xyz="0 0 -0.058"/>
+      <geometry>
+        <mesh filename="package://driver_models/finray/meshes/franka_finger_holder_right_normals.obj" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+    <visual>
+      <origin rpy="3.14 0 -1.57" xyz="-0.013 0 0.023"/>
+      <geometry>
+        <mesh filename="package://driver_models/finray/meshes/soft_gripper_finger_normals.obj" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.039999924 0.025800001000000003 0.123364487"/>
+      </geometry>
+      <origin rpy="3.14 -0.0 -1.57" xyz="0 -0.02 0.0855"/>
+    </collision>
+  </link>
+  <joint name="panda_finger_joint1" type="fixed">
+    <parent link="panda_hand"/>
+    <child link="panda_leftfinger"/>
+    <origin rpy="0 0 0" xyz="0 0.04 0.0584"/>
+  </joint>
+  <joint name="panda_finger_joint2" type="fixed">
+    <parent link="panda_hand"/>
+    <child link="panda_rightfinger"/>
+    <origin rpy="0 0 0" xyz="0 -0.04 0.0584"/>
+  </joint>
+</robot>

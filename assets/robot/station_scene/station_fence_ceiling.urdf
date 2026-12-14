@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+  Optional lid for station_fence.urdf: a 0.02 m slab resting on the top of
+  the walls (z = 1.292 .. 1.312) over the whole fenced outline. Loaded only
+  by add_station_fence_ceiling.yaml, which nothing includes by default.
+  World-frame coordinates; derivation in add_station_fence.yaml.
+-->
+<robot name="station_fence_ceiling">
+  <material name="fence_glass">
+    <color rgba="0.30 0.70 1.00 0.25"/>
+  </material>
+  <link name="ceiling_base"/>
+  <link name="ceiling">
+    <visual>
+      <origin xyz="0.35 0.04 1.302" rpy="0 0 0"/>
+      <geometry><box size="2.04 1.86 0.02"/></geometry>
+      <material name="fence_glass"/>
+    </visual>
+    <collision>
+      <origin xyz="0.35 0.04 1.302" rpy="0 0 0"/>
+      <geometry><box size="2.04 1.86 0.02"/></geometry>
+    </collision>
+  </link>
+  <joint name="fence_ceiling" type="fixed">
+    <parent link="ceiling_base"/><child link="ceiling"/>
+  </joint>
+</robot>

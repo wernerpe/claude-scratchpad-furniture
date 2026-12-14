@@ -1,0 +1,232 @@
+{
+  "_comment": "Named station poses the console can go to (/api/goto). Each entry gives a target q per arm, the station calibration it was DESIGNED IN (null = any arm spacing) and the scene variant it REQUIRES the station to be in (null = either). The certificate always sweeps the station the console was told it is running (--station-calibration / --station-scene); 'scene' only says which poses are meaningless in the other one. NO POSE MAY REQUIRE 'no_shelf'. Peter, 2026-09-08, after a shelf-absent gauge pose trapped the arms on hardware -- the shelf was slid in against the fingers and the only certified exit was a plan made blind to it, so arm 2 hit the shelf on the way home: every pose is designed and certified with the shelf IN, at the standing bars, with a real stand-off. The no_shelf variant stays generated and the --station-scene flag keeps working; it means 'the shelf is physically out of the room', never 'this pose needs it out'. The go-to is the planned go-home primitive with a different target: same quintic-then-plan, same certificate, same bars. The poses were derived by sil/scripts/station_pose_design.py; the numbers behind them are in sil/figures/station_poses.md.",
+  "_approach_comment": "A pose may declare an 'approach': {via, speed_frac, pair_bars}. It is then reached and left ONLY along the straight concurrent joint-space segment between it and the 'via' pose, at speed_frac x the caps, and THAT SEGMENT ALONE is certified with 'pair_bars' -- this motion's own, tighter bar for the arm-1-vs-arm-2 body pairs it names (planning_utils.certify: a motion's own bar for NAMED pairs). Keys are '<arm-1 body>|panda2/<arm-2 body>' and may only name robot bodies, one per arm; a furniture group, a self pair or a bar above the standing 0.05 m is refused when this file is loaded. Every other segment of every motion -- the plan that reaches the via pose, the plan that leaves it -- runs at the standing bars.",
+  "_sequences_comment": "An ordered list of both-arm targets the console's Sequence card steps through, one plan per click. Every entry must be a pose in 'poses' that moves BOTH arms and declares no approach of its own -- a declared approach is reached only along its own straight segment and has no planned form. See gui/backend/fr3console/sequence.py.",
+  "sequences": {
+    "tour": [
+      "home_both",
+      "calib_face",
+      "shelf_posts",
+      "home_both"
+    ]
+  },
+  "poses": {
+    "home": {
+      "description": "Arm 1 at THE home (decision D7, 2026-09-15: the home faces the shelves). The same target /api/gohome uses; here so that go-home and go-to are one list. It is models/station_calibration.json's home.arms.arm1 and a test pins the two equal. The Panda's factory home, which arm 1 stood at until 2026-09-11 and the console commanded until phase 3b, is 'home_both' below.",
+      "calibration": null,
+      "scene": null,
+      "order": [
+        1
+      ],
+      "arms": {
+        "1": [
+          -1.5707963267948966,
+          -0.785,
+          0.0,
+          -2.356,
+          0.0,
+          1.571,
+          0.785
+        ]
+      }
+    },
+    "park": {
+      "description": "Arm 2 at the modeled park pose (models/station_scene bake). The same target /api/gohome uses for arm 2.",
+      "calibration": null,
+      "scene": null,
+      "order": [
+        2
+      ],
+      "arms": {
+        "2": [
+          1.571,
+          -0.785,
+          0.0,
+          -2.356,
+          0.0,
+          1.571,
+          0.785
+        ]
+      }
+    },
+    "home_both": {
+      "description": "Both arms at rest at once at the PRE-D7 console home: arm 1 at the Panda's factory HOME configuration (joint 1 at 0, the hand out along +x over the table), arm 2 at its park pose. Decision D7 (2026-09-15) made the home face the shelves and phase 3b moved the console onto it, so this is where the old home lives on -- kept, and kept flyable, because every recorded result before 2026-09-11 was produced from it. The station's rest state as ONE concurrent motion -- which is what leaving calib_face needs: with the two grippers 60 mm apart neither arm has a certified path out on its own (proof_station_poses (d)), so the way out is a both-arm plan, not an order.",
+      "calibration": null,
+      "scene": null,
+      "order": [
+        1,
+        2
+      ],
+      "arms": {
+        "1": [
+          0.0,
+          -0.785,
+          0.0,
+          -2.356,
+          0.0,
+          1.571,
+          0.785
+        ],
+        "2": [
+          1.571,
+          -0.785,
+          0.0,
+          -2.356,
+          0.0,
+          1.571,
+          0.785
+        ]
+      }
+    },
+    "calib_face": {
+      "description": "The two grippers face each other on the line between the bases, 60 mm fingertip to fingertip, pads in the plane z = 0.52 -- the gap the standing 0.05 m other-arm bar leaves. It is also the staging pose for calib_face_close: the last 25 mm per arm is a certified straight approach from here, not a jog.",
+      "calibration": "record",
+      "scene": "with_shelf",
+      "order": [
+        1,
+        2
+      ],
+      "arms": {
+        "1": [
+          0.31167,
+          -1.623263,
+          0.265311,
+          -2.923113,
+          2.43732,
+          3.590251,
+          1.712385
+        ],
+        "2": [
+          0.207035,
+          -1.634144,
+          0.19838,
+          -2.884583,
+          2.645878,
+          3.546706,
+          -1.690301
+        ]
+      }
+    },
+    "calib_face_close": {
+      "description": "The calibration pose Peter reads the arm-2 base off: the same attitude and plane as calib_face with each arm advanced 25 mm, so the finger pads are 10 mm apart -- CERTIFIED, not jogged. The gap reads base error along x 1:1, the lateral offset reads y 1:1 and yaw at 5.99 mm/deg. Reached and left along a straight concurrent segment from calib_face at 0.1x the caps, and only that segment holds the nine gripper body pairs to 0.005 m instead of 0.05 m; every other pair of the two arms, all furniture and both self sets keep the standing bars (the nearest undeclared cross pair here is 0.196 m). 10 mm nominal leaves 5 mm of certified air for the ~2 mm per-arm fingertip tracking error.",
+      "calibration": "record",
+      "scene": "with_shelf",
+      "order": [
+        1,
+        2
+      ],
+      "approach": {
+        "via": "calib_face",
+        "speed_frac": 0.1,
+        "pair_bars": {
+          "panda_hand|panda2/panda_hand": 0.005,
+          "panda_hand|panda2/panda_leftfinger": 0.005,
+          "panda_hand|panda2/panda_rightfinger": 0.005,
+          "panda_leftfinger|panda2/panda_hand": 0.005,
+          "panda_leftfinger|panda2/panda_leftfinger": 0.005,
+          "panda_leftfinger|panda2/panda_rightfinger": 0.005,
+          "panda_rightfinger|panda2/panda_hand": 0.005,
+          "panda_rightfinger|panda2/panda_leftfinger": 0.005,
+          "panda_rightfinger|panda2/panda_rightfinger": 0.005
+        }
+      },
+      "arms": {
+        "1": [
+          0.222206,
+          -1.542498,
+          0.25868,
+          -2.921006,
+          2.414899,
+          3.475005,
+          1.749062
+        ],
+        "2": [
+          0.147051,
+          -1.546207,
+          0.192086,
+          -2.880737,
+          2.632598,
+          3.444586,
+          -1.671544
+        ]
+      }
+    },
+    "shelf_posts": {
+      "description": "Both grippers HORIZONTAL, tool axis along -y at the shelf and the finger slot opening along x, the slot centred on a front post -- arm 1 the west post (shelf/pillar_back_left), arm 2 the east one (shelf/pillar_front_left) -- with 20 mm of the open slot showing each side of the 40 mm post, which is the x reading. The fingertip plane stands 60 mm IN FRONT of the post's front face, so nothing touches: designed and certified with the SHELF IN, at the standing bars (post 63.3 mm, boards 112 mm, fence 146 mm, table 91 mm, other arm 441 mm). The stand-off is the 0.05 m bar plus 0.01 m, because a pose sitting ON the bar has no certified margin at all. Sight the post between the pads and slide the shelf until the two gaps are equal; the arms never become the stop.",
+      "calibration": "record",
+      "scene": "with_shelf",
+      "order": [
+        1,
+        2
+      ],
+      "arms": {
+        "1": [
+          -1.118796,
+          -1.014809,
+          -0.661129,
+          -2.471283,
+          -2.018656,
+          3.080823,
+          -0.884836
+        ],
+        "2": [
+          -1.848435,
+          0.877011,
+          -2.660801,
+          -2.319002,
+          2.659899,
+          3.233631,
+          1.629188
+        ]
+      }
+    },
+    "shelf_park": {
+      "description": "The parking pair: both grippers horizontal side by side in front of the shelf at x = 0.20 and 0.50, the fingertip plane parallel to the shelf's front face and 60 mm in front of it, at the middle board's height (the fingers' lower faces level with its top surface). Certified with the SHELF IN at the standing bars -- middle board 60.1 mm, fence 270-323 mm, table 91 mm, other arm 79.9 mm, self 42.5 mm. One height only: the top board was reachable but near-singular (sigma_min 0.016 against the task-space jog's 0.06 stop), so it is not a pose. INTERLOCKED, like calib_face: the two hands stand 80 mm apart and arm 1's route home sweeps through arm 2 where it stands, so the sweep refuses a per-arm go-home. Leave with go-to home_both -- one concurrent plan, swept against the shelf that is there.",
+      "calibration": "record",
+      "scene": "with_shelf",
+      "order": [
+        1,
+        2
+      ],
+      "arms": {
+        "1": [
+          -0.032706,
+          -1.071249,
+          -0.656919,
+          -2.713939,
+          -2.184498,
+          1.858919,
+          2.50855
+        ],
+        "2": [
+          -0.400157,
+          -1.493407,
+          0.860395,
+          -2.772668,
+          2.461638,
+          1.453377,
+          2.517032
+        ]
+      }
+    },
+    "shelf_gauge_bottom": {
+      "description": "ARM 1 ONLY. The finger-contact gauge for the BOTTOM shelf -- the lowest board above the table (shelf_2, top z = 0.106; the shelf's ground board is 0.69 m below the tabletop). Peter, 2026-09-08: 'design a pose that approaches the bottom shelf at the height of the table.' It is the pose he held BY HAND to measure the shelf, written down: the same flange attitude (rpy 91.2, 45.3, 0.7 deg -- tool axis within a degree of -y into the shelf, wrist rolled 45 deg) in the same column (flange x -0.081, just inboard of the west post). The left finger's lowest point stands 55 mm above the board's top surface and the fingertip 59 mm in front of the front face, so Peter jogs y- 59 mm and z- 55 mm, eyes on, to touch. NOT the 25 mm asked for: at 25 mm the pose is uncertifiable and the finger is not what stops it -- the ARM comes within 31.1 mm of the tabletop, 18.9 mm inside the 0.05 m bar, while the shelf is still 59 mm away. 30 mm of lift is where the table stops binding; from there every bar clears by 9.4 mm and more height buys nothing. Certified with the shelf IN: post 59.4 mm, board 60.8 mm, table 60.9 mm, fence 157.7 mm, self 35.1 mm, other arm 466.9 mm, and 0.254 rad from the nearest joint limit -- the roomy branch, because a tighter one certifies as a POSE and then has its planned approach refused by the driver's own position validator. sigma_min 0.156, so the task-space jog runs at full commanded speed here. Leaving is a single-arm go-home.",
+      "calibration": "record",
+      "scene": "with_shelf",
+      "order": [
+        1
+      ],
+      "arms": {
+        "1": [
+          -0.585971,
+          -1.280038,
+          -2.064577,
+          -2.818155,
+          2.299201,
+          2.36776,
+          0.615736
+        ]
+      }
+    }
+  }
+}
